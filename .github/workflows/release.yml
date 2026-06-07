@@ -1,0 +1,70 @@
+name: release
+
+# Build a Native-AOT Windows binary and publish a GitHub Release whenever a
+# version tag (e.g. v1.2.3) is pushed.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write   # required to create releases and upload assets
+
+jobs:
+  release:
+    # Native AOT for win-x64 needs the MSVC toolchain (link.exe), which the
+    # Windows runner image provides out of the box.
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Determine version from tag
+        id: version
+        shell: pwsh
+        run: |
+          $tag = '${{ github.ref_name }}'
+          $version = $tag -replace '^v', ''
+          "version=$version" >> $env:GITHUB_OUTPUT
+          Write-Host "Building version $version from tag $tag"
+
+      - name: Restore
+        run: dotnet restore mfw.slnx
+
+      - name: Build
+        run: dotnet build mfw.slnx -c Release --no-restore
+
+      - name: Test
+        run: dotnet test mfw.slnx -c Release --no-build
+
+      - name: Publish (Native AOT, win-x64)
+        run: >
+          dotnet publish src/Mfw.Cli/Mfw.Cli.csproj
+          -c Release
+          -r win-x64
+          -p:Version=${{ steps.version.outputs.version }}
+          -o publish
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $ver = '${{ steps.version.outputs.version }}'
+          Compress-Archive -Path publish/mfw.exe -DestinationPath "mfw-$ver-win-x64.zip" -Force
+
+      - name: Create GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ver = '${{ steps.version.outputs.version }}'
+          gh release create '${{ github.ref_name }}' `
+            publish/mfw.exe `
+            "mfw-$ver-win-x64.zip" `
+            --title "mfw $ver" `
+            --generate-notes
