@@ -11,6 +11,8 @@
     <Nullable>enable</Nullable>
     <AssemblyName>mfw</AssemblyName>
     <LangVersion>latest</LangVersion>
+    <PublishAot>true</PublishAot>
+    <InvariantGlobalization>true</InvariantGlobalization>
   </PropertyGroup>
 
 </Project>

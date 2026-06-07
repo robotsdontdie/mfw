@@ -101,6 +101,15 @@ public static class CliRunner
         return 0;
     }
 
+    public static async Task<int> RunShutdownAsync(CancellationToken ct)
+    {
+        var connector = new NamedPipeConnector(PipeNaming.Control(PipeNaming.CurrentUser));
+        var client = new Client(connector, new NullHostLauncher());
+        bool ok = await client.ShutdownHostAsync(ct).ConfigureAwait(false);
+        Console.WriteLine(ok ? "Shutdown signal sent." : "No mfw host is running.");
+        return 0;
+    }
+
     private static Client MakeControlClient()
     {
         var connector = new NamedPipeConnector(PipeNaming.Control(PipeNaming.CurrentUser));

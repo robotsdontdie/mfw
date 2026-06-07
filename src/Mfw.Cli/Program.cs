@@ -73,6 +73,9 @@ async Task<int> DispatchAsync(string[] a, CancellationToken ct)
             }
             return await CliRunner.RunKillAsync(killId, ct);
 
+        case "shutdown":
+            return await CliRunner.RunShutdownAsync(ct);
+
         case "--host":
             return await RunHostModeAsync(a, ct);
 
@@ -128,9 +131,14 @@ static void PrintUsage()
           mfw attach <id>          attach to an existing session
           mfw ls                   list sessions
           mfw kill <id>            kill a session
+          mfw shutdown             stop the background host and all sessions
 
-        while attached:
+        while attached (Ctrl-A prefix):
           Ctrl-A d                 detach (leave the session running)
+          Ctrl-A c                 create a new session and switch to it
+          Ctrl-A n                 switch to the next session
+          Ctrl-A p                 switch to the previous session
+          Ctrl-A k                 kill the current session
           Ctrl-A Ctrl-A            send a literal Ctrl-A
 
         diagnostics:

@@ -19,7 +19,7 @@ namespace Mfw.Core.ClientIo;
 /// real client rather than unit tests. All state is instance-level; there is no
 /// static mutable state.
 /// </summary>
-public sealed class WindowsConsoleIo : IConsoleIo
+public sealed partial class WindowsConsoleIo : IConsoleIo
 {
     // ---- Console mode flags (wincon.h) ---------------------------------
 
@@ -272,32 +272,32 @@ public sealed class WindowsConsoleIo : IConsoleIo
         public COORD dwMaximumWindowSize;
     }
 
-    [DllImport("kernel32.dll", SetLastError = true)]
-    private static extern nint GetStdHandle(int nStdHandle);
+    [LibraryImport("kernel32.dll", SetLastError = true)]
+    private static partial nint GetStdHandle(int nStdHandle);
 
-    [DllImport("kernel32.dll", SetLastError = true)]
+    [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool GetConsoleMode(nint hConsoleHandle, out uint lpMode);
+    private static partial bool GetConsoleMode(nint hConsoleHandle, out uint lpMode);
 
-    [DllImport("kernel32.dll", SetLastError = true)]
+    [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetConsoleMode(nint hConsoleHandle, uint dwMode);
+    private static partial bool SetConsoleMode(nint hConsoleHandle, uint dwMode);
 
-    [DllImport("kernel32.dll", SetLastError = true)]
+    [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool GetConsoleScreenBufferInfo(nint hConsoleOutput, out CONSOLE_SCREEN_BUFFER_INFO lpConsoleScreenBufferInfo);
+    private static partial bool GetConsoleScreenBufferInfo(nint hConsoleOutput, out CONSOLE_SCREEN_BUFFER_INFO lpConsoleScreenBufferInfo);
 
-    [DllImport("kernel32.dll", SetLastError = true)]
-    private static extern uint GetConsoleCP();
+    [LibraryImport("kernel32.dll", SetLastError = true)]
+    private static partial uint GetConsoleCP();
 
-    [DllImport("kernel32.dll", SetLastError = true)]
-    private static extern uint GetConsoleOutputCP();
+    [LibraryImport("kernel32.dll", SetLastError = true)]
+    private static partial uint GetConsoleOutputCP();
 
-    [DllImport("kernel32.dll", SetLastError = true)]
+    [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetConsoleCP(uint wCodePageID);
+    private static partial bool SetConsoleCP(uint wCodePageID);
 
-    [DllImport("kernel32.dll", SetLastError = true)]
+    [LibraryImport("kernel32.dll", SetLastError = true)]
     [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetConsoleOutputCP(uint wCodePageID);
+    private static partial bool SetConsoleOutputCP(uint wCodePageID);
 }

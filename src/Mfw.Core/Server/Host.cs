@@ -146,6 +146,16 @@ public sealed class Host : IAsyncDisposable
         try { await session.DisposeAsync().ConfigureAwait(false); } catch (Exception) { }
     }
 
+    /// <summary>
+    /// Force the host to shut down: cancels the run loop regardless of
+    /// <see cref="HostOptions.ExitWhenEmpty"/>. When <see cref="RunAsync"/> unwinds it
+    /// disposes all sessions via the shutdown path. Safe to call more than once.
+    /// </summary>
+    public void RequestShutdown()
+    {
+        try { _runCts?.Cancel(); } catch (Exception) { }
+    }
+
     private void MaybeExitWhenEmpty()
     {
         if (!_options.ExitWhenEmpty) return;

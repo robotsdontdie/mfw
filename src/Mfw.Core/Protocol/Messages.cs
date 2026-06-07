@@ -11,6 +11,7 @@ public enum MessageType : byte
     KillSession = 5,
     Input = 6,
     Resize = 7,
+    Shutdown = 8,
 
     // Host -> Client
     SessionCreated = 100,
@@ -70,6 +71,12 @@ public sealed record InputMessage(byte[] Data) : Message
 public sealed record ResizeMessage(int Cols, int Rows) : Message
 {
     public override MessageType Type => MessageType.Resize;
+}
+
+/// <summary>Request that the host shut itself down: terminate all sessions and exit.</summary>
+public sealed record ShutdownMessage : Message
+{
+    public override MessageType Type => MessageType.Shutdown;
 }
 
 // ---- Host -> Client ----

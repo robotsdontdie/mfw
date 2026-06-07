@@ -77,6 +77,10 @@ public static class MessageCodec
                 WriteInt32(writer, m.Rows);
                 break;
 
+            case ShutdownMessage:
+                // no fields
+                break;
+
             case SessionCreatedMessage m:
                 WriteInt32(writer, m.SessionId);
                 break;
@@ -129,6 +133,7 @@ public static class MessageCodec
             MessageType.KillSession => new KillSessionMessage(reader.ReadInt32()),
             MessageType.Input => new InputMessage(reader.ReadBytes()),
             MessageType.Resize => new ResizeMessage(reader.ReadInt32(), reader.ReadInt32()),
+            MessageType.Shutdown => new ShutdownMessage(),
             MessageType.SessionCreated => new SessionCreatedMessage(reader.ReadInt32()),
             MessageType.SessionList => DecodeSessionList(ref reader),
             MessageType.Attached => DecodeAttached(ref reader),

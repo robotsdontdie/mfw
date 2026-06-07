@@ -109,6 +109,9 @@ public sealed class ClientConnection
             case ResizeMessage resize:
                 _attached?.Resize(resize.Cols, resize.Rows);
                 break;
+            case ShutdownMessage:
+                _host.RequestShutdown();
+                break;
         }
     }
 

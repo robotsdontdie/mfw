@@ -80,6 +80,13 @@ public class MessageCodecTests
     }
 
     [Fact]
+    public void Shutdown_RoundTrips()
+    {
+        var msg = new ShutdownMessage();
+        Assert.Equal(msg, RoundTrip(msg));
+    }
+
+    [Fact]
     public void SessionCreated_RoundTrips()
     {
         var msg = new SessionCreatedMessage(3);
