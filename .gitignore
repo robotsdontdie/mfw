@@ -3,6 +3,9 @@
 ##
 ## Get latest from https://github.com/github/gitignore/blob/main/VisualStudio.gitignore
 
+# Claude Code personal/local settings (machine-specific; do not commit)
+.claude/settings.local.json
+
 # User-specific files
 *.rsuser
 *.suo

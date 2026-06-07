@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Mfw.Cli/Mfw.Cli.csproj" />
+    <Project Path="src/Mfw.Core/Mfw.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Mfw.Tests/Mfw.Tests.csproj" />
+  </Folder>
+</Solution>
